@@ -1,0 +1,10 @@
+node_modules/
+vendor/
+.env
+.env.*
+*.log
+build/
+.next/
+dist/
+*.apk
+storage/app/public/

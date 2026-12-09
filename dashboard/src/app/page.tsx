@@ -10,6 +10,7 @@ import {
   MessageCircle,
   MousePointerClick,
   ShieldCheck,
+  Star,
   ShoppingBag,
   X,
   Zap,
@@ -490,20 +491,7 @@ function StatBand() {
 
 /* ------------------------------------------------------------------ */
 
-const repos = [
-  {
-    name: "thunder-bot",
-    stack: "Laravel · API",
-    body: "The bot itself — Messenger webhooks, AI replies, catalog, COD orders and handoff logic.",
-    href: "https://github.com/themahmudhasanbd/thunder-bot",
-  },
-  {
-    name: "thunder-bot-dashboard",
-    stack: "Next.js · Web",
-    body: "This website and the dashboard — workspaces, conversations, orders and settings.",
-    href: "https://github.com/themahmudhasanbd/thunder-bot-dashboard",
-  },
-];
+const repoUrl = "https://github.com/themahmudhasanbd/thunder-bot";
 
 function OpenSource() {
   return (
@@ -524,32 +512,48 @@ function OpenSource() {
             subscriptions, no usage caps — self-host it on your own server and it&apos;s yours.
           </p>
         </Reveal>
-        <div className="mt-[35px] grid gap-[20px] md:grid-cols-2">
-          {repos.map((r, i) => (
-            <Reveal key={r.name} delay={i * 100}>
-              <a
-                href={r.href}
-                target="_blank"
-                rel="noreferrer"
-                className={`group block h-full rounded-[10px] border ${hairline} bg-white p-[25px] transition-colors hover:bg-[rgba(21,21,21,0.04)]`}
-              >
-                <div className="flex items-start justify-between gap-[15px]">
-                  <p className="font-ed-mono text-[11px] uppercase tracking-[0.06em] text-[rgba(21,21,21,0.68)]">
-                    {r.stack}
-                  </p>
-                  <ArrowUpRight
-                    className="h-[18px] w-[18px] text-[#151515] transition-transform group-hover:-translate-y-[2px] group-hover:translate-x-[2px]"
-                    aria-hidden
-                  />
-                </div>
+        <Reveal delay={100}>
+          <div
+            className={`mt-[35px] rounded-[10px] border ${hairline} bg-white p-[25px] md:p-[35px]`}
+          >
+            <div className="flex flex-wrap items-start justify-between gap-[25px]">
+              <div className="max-w-[560px]">
+                <p className="font-ed-mono text-[11px] uppercase tracking-[0.06em] text-[rgba(21,21,21,0.68)]">
+                  One repository · Laravel bot + Next.js dashboard
+                </p>
                 <h3 className="mt-[15px] break-all text-[20px] font-medium leading-[24px] text-[#151515]">
-                  {r.name}
+                  themahmudhasanbd/thunder-bot
                 </h3>
-                <p className="mt-[8px] text-[14px] leading-[21px] text-[rgba(21,21,21,0.68)]">{r.body}</p>
-              </a>
-            </Reveal>
-          ))}
-        </div>
+                <p className="mt-[8px] text-[14px] leading-[21px] text-[rgba(21,21,21,0.68)]">
+                  The whole project in a single GitHub repo — the Messenger bot (Laravel API)
+                  at the root, and this dashboard (Next.js) under{" "}
+                  <span className="font-ed-mono text-[13px] text-[#151515]">/dashboard</span>.
+                  Clone it, self-host it, make it yours.
+                </p>
+              </div>
+              <div className="flex flex-col gap-[10px]">
+                <a
+                  href={repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={btnPrimary}
+                >
+                  View the repo
+                  <ArrowUpRight className="h-[15px] w-[15px]" aria-hidden />
+                </a>
+                <a
+                  href={repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={btnSecondary}
+                >
+                  <Star className="h-[15px] w-[15px]" aria-hidden />
+                  Star on GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -649,7 +653,7 @@ const faqTeaser = [
   },
   {
     q: "Where can I get the source code?",
-    a: "On GitHub — both the bot (Laravel) and this dashboard (Next.js) are public. See the open-source section above for the links.",
+    a: "On GitHub — the bot (Laravel) and this dashboard (Next.js) live together in one public repository. See the open-source section above.",
   },
 ];
 

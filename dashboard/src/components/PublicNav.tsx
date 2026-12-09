@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, Zap } from "lucide-react";
+import { Menu, Star, X, Zap } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const navLinks = [
@@ -72,6 +72,15 @@ export function PublicNavbar() {
             href="https://github.com/themahmudhasanbd/thunder-bot"
             target="_blank"
             rel="noreferrer"
+            className="font-ed-mono mr-[10px] inline-flex items-center gap-[7px] rounded-full border border-[rgba(21,21,21,0.3)] px-[14px] py-[9px] text-[13px] text-[#151515] transition-colors hover:bg-[rgba(21,21,21,0.05)]"
+          >
+            <Star className="h-[14px] w-[14px]" aria-hidden />
+            Star
+          </a>
+          <a
+            href="https://github.com/themahmudhasanbd/thunder-bot"
+            target="_blank"
+            rel="noreferrer"
             className="font-ed-mono rounded-[8px] bg-[#151515] px-[16px] py-[10px] text-[13px] text-[#EDEDED] transition-colors hover:bg-[rgba(21,21,21,0.85)]"
           >
             Get the code
@@ -104,6 +113,15 @@ export function PublicNavbar() {
               {l.label}
             </Link>
           ))}
+          <a
+            href="https://github.com/themahmudhasanbd/thunder-bot"
+            target="_blank"
+            rel="noreferrer"
+            className="font-ed-mono flex items-center gap-[8px] border-b border-[rgba(21,21,21,0.08)] py-[12px] text-[13px] text-[#151515]"
+          >
+            <Star className="h-[14px] w-[14px]" aria-hidden />
+            Star on GitHub
+          </a>
           <div className="mt-[15px] pb-[5px]">
             <a
               href="https://github.com/themahmudhasanbd/thunder-bot"

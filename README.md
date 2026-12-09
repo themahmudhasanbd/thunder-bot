@@ -57,3 +57,12 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Repository layout
+
+This is the single home for Thunder Bot — bot and web together:
+
+- `/` — the bot itself: Laravel API (Messenger webhooks, AI replies, catalog, COD orders, human handoff)
+- `/dashboard` — the web dashboard & landing page (Next.js)
+
+Free & open source under the MIT license. Self-host both parts on your own server.

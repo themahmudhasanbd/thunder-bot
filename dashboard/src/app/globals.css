@@ -1,0 +1,369 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), var(--font-bangla), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+
+  /* Thunder Nexus deep navy */
+  --color-brand-50: #eef3fd;
+  --color-brand-100: #d9e5fa;
+  --color-brand-200: #b3cbf4;
+  --color-brand-300: #84a8ec;
+  --color-brand-400: #5583e0;
+  --color-brand-500: #3765cf;
+  --color-brand-600: #284eb4;
+  --color-brand-700: #213f91;
+  --color-brand-800: #1d3676;
+  --color-brand-900: #1a2e5f;
+  --color-brand-950: #111f42;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sheet-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: #f6f7f9;
+  color: #0f172a;
+  font-family: var(--font-sans);
+}
+
+/* Slim, neutral scrollbars for panels */
+.slim-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}
+.slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Subtle dot texture for the landing hero (pattern, not a gradient orb) */
+.dot-grid {
+  background-image: radial-gradient(#c7d2e8 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Public policy article typography */
+.policy-body h2 { margin-top: 2.25rem; font-size: 1.25rem; font-weight: 600; color: #0f172a; letter-spacing: -0.01em; }
+.policy-body p { margin-top: 0.9rem; font-size: 0.95rem; line-height: 1.75; color: #475569; }
+.policy-body ul { margin-top: 0.9rem; padding-left: 1.25rem; list-style: disc; display: grid; gap: 0.5rem; font-size: 0.95rem; line-height: 1.7; color: #475569; }
+.policy-body strong { color: #0f172a; font-weight: 600; }
+.policy-body a { color: #213f91; font-weight: 500; }
+.policy-body a:hover { text-decoration: underline; }
+.policy-body code { border-radius: 0.375rem; background: #f1f5f9; padding: 0.125rem 0.375rem; font-size: 0.8rem; font-family: ui-monospace, monospace; }
+
+/* ============ Thunder Bot public pages: design system additions ============ */
+
+::selection {
+  background: #213f91;
+  color: #fff;
+}
+
+/* ---- Docs guide typography (scoped to <article> in docs guides) ---- */
+.docs-guide article pre {
+  margin-top: 1.25rem;
+  border-radius: 0.75rem;
+  background: #0f172a;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.825rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.docs-guide article pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+.docs-guide article code {
+  border-radius: 0.375rem;
+  background: #eef3fd;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.82em;
+  color: #1d3676;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.docs-guide article blockquote {
+  margin-top: 1.25rem;
+  border-left: 3px solid #213f91;
+  background: #f6f8fd;
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.9rem 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #334155;
+}
+.docs-guide article blockquote p { margin: 0; }
+.docs-guide article table {
+  margin-top: 1.25rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.docs-guide article th {
+  text-align: left;
+  font-weight: 600;
+  color: #0f172a;
+  border-bottom: 2px solid #e2e8f0;
+  padding: 0.6rem 0.75rem;
+}
+.docs-guide article td {
+  border-bottom: 1px solid #f1f5f9;
+  padding: 0.6rem 0.75rem;
+  color: #475569;
+}
+.docs-guide article hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+}
+.docs-guide article ul > li::marker,
+.docs-guide article ol > li::marker {
+  color: #213f91;
+}
+.docs-guide article img {
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+/* ---- Entrance motion (subtle, respects reduced motion) ---- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.anim-rise { animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-rise-1 { animation: rise-in 0.7s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-rise-2 { animation: rise-in 0.7s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-rise-3 { animation: rise-in 0.7s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-float { animation: float-soft 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise, .anim-rise-1, .anim-rise-2, .anim-rise-3, .anim-float { animation: none; }
+}
+
+/* ---- Landing chat demo: typing indicator + message entrance ---- */
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dot { animation: typing-bounce 1.1s ease-in-out infinite; display: inline-block; }
+.msg-in { animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot, .msg-in { animation: none; }
+}
+
+/* ---- Auth split-screen texture ---- */
+.auth-panel-texture {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+
+/* ============================================================
+   Landing elevation — aurora, orbs, reveals, marquee, shimmer
+   (appended 2026-10-04; all GPU-friendly transform/opacity only)
+   ============================================================ */
+
+/* ---- Aurora mesh hero background ---- */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(4%, -3%, 0) scale(1.06); }
+  66% { transform: translate3d(-3%, 3%, 0) scale(0.97); }
+}
+.aurora {
+  background:
+    radial-gradient(42% 55% at 12% 8%, rgba(33, 63, 145, 0.13), transparent 70%),
+    radial-gradient(38% 50% at 88% 12%, rgba(56, 120, 255, 0.11), transparent 70%),
+    radial-gradient(55% 60% at 50% 112%, rgba(33, 63, 145, 0.09), transparent 70%);
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+
+/* ---- Floating glow orbs ---- */
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(26px, -32px) scale(1.12); }
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(56px);
+  animation: orb-drift 14s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ---- Film grain overlay (subtle) ---- */
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.55'/></svg>");
+  background-size: 140px 140px;
+  pointer-events: none;
+}
+
+/* ---- Scroll-triggered reveals (JS adds .in) ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 26px));
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---- Infinite marquee ticker ---- */
+.marquee { overflow: hidden; }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-speed, 36s) linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---- Animated shimmer border (popular pricing card) ---- */
+@keyframes border-sweep {
+  0% { background-position: 0% 50%, 0% 50%; }
+  50% { background-position: 0% 50%, 100% 50%; }
+  100% { background-position: 0% 50%, 0% 50%; }
+}
+.shimmer-border {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(115deg, #213f91, #7aa5ff, #213f91, #213f91) border-box;
+  background-size: 100% 100%, 300% 300%;
+  animation: border-sweep 7s ease infinite;
+}
+
+/* ---- Gentle pulse glow (after card) ---- */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(80, 130, 255, 0), 0 24px 60px -16px rgba(33, 63, 145, 0.4); }
+  50% { box-shadow: 0 0 28px 2px rgba(80, 130, 255, 0.30), 0 24px 60px -16px rgba(33, 63, 145, 0.5); }
+}
+.pulse-soft { animation: pulse-glow 4.5s ease-in-out infinite; }
+
+/* ---- Flowing dashes (comment -> DM connector, step connector) ---- */
+@keyframes dash-flow {
+  to { background-position-x: 28px; }
+}
+.dash-flow {
+  height: 2px;
+  background-image: repeating-linear-gradient(90deg, rgba(33, 63, 145, 0.5) 0 8px, transparent 8px 16px);
+  background-size: 28px 2px;
+  background-repeat: repeat-x;
+  background-position: 0 center;
+  animation: dash-flow 1.1s linear infinite;
+}
+
+/* ---- Gradient display text ---- */
+.text-gradient-brand {
+  background: linear-gradient(100deg, #2f56c9 0%, #213f91 55%, #142a66 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Gradient-border eyebrow chip ---- */
+.chip-gradient {
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(120deg, #b9ccff, #213f91 45%, #7aa5ff) border-box;
+  border: 1px solid transparent;
+}
+
+/* ---- Button lift + glow ---- */
+.btn-lift {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s, background-color 0.25s;
+}
+.btn-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px rgba(33, 63, 145, 0.5);
+}
+
+/* ---- Feature card hover glow ---- */
+.feature-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s, border-color 0.32s;
+}
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(33, 63, 145, 0.35);
+  box-shadow: 0 20px 44px -18px rgba(33, 63, 145, 0.30);
+}
+
+/* ---- Reduced motion: everything degrades to static ---- */
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .orb, .marquee-track, .shimmer-border, .pulse-soft, .dash-flow {
+    animation: none;
+  }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .btn-lift:hover, .feature-card:hover { transform: none; }
+}
+
+/* ---- Editorial landing foundation (Thunder Bot public pages, 2026-12-10) ---- */
+.font-ed {
+  font-family: var(--font-geist), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
+}
+.font-ed-mono {
+  font-family: var(--font-geist-mono), var(--font-bangla), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.ed {
+  background-color: #ededed;
+  color: #151515;
+}
+.ed ::selection {
+  background: #151515;
+  color: #ededed;
+}
+.ed :focus-visible {
+  outline: 2px solid #151515;
+  outline-offset: 2px;
+}
